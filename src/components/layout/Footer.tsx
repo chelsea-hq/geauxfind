@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CITIES } from "@/lib/cities";
 
 export function Footer() {
   return (
@@ -7,16 +8,17 @@ export function Footer() {
         <div className="mb-10 grid gap-8 md:grid-cols-[1.1fr_1fr_1fr_1.2fr]">
           <div>
             <p className="text-3xl text-[var(--sunset-gold)]">GeauxFind ⚜</p>
-            <p className="mt-3 max-w-xs text-sm text-white/75">A warm guide to Acadiana’s food, music, culture, and hidden local magic.</p>
+            <p className="mt-3 max-w-xs text-sm text-white/75">A warm guide to Acadiana&rsquo;s food, music, culture, and hidden local magic.</p>
             <p className="mt-4 text-xs tracking-[0.18em] text-white/60">Made with 🐊 in Acadiana</p>
           </div>
 
           <div>
-            <p className="text-sm tracking-[0.18em] text-[var(--sunset-gold)]">DISCOVER</p>
+            <p className="text-sm tracking-[0.18em] text-[var(--sunset-gold)]">TONIGHT</p>
             <div className="mt-3 space-y-2 text-sm">
-              <Link href="/explore" className="gf-link">Explore</Link><br />
-              <Link href="/food" className="gf-link">Food</Link><br />
-              <Link href="/events" className="gf-link">Events</Link>
+              <Link href="/tonight" className="gf-link">Tonight in Lafayette</Link><br />
+              <Link href="/this-weekend" className="gf-link">This Weekend</Link><br />
+              <Link href="/live-music/tonight" className="gf-link">Live Music Tonight</Link><br />
+              <Link href="/whats-new" className="gf-link">What&apos;s New</Link>
             </div>
           </div>
 
@@ -48,6 +50,17 @@ export function Footer() {
               <a href="https://facebook.com" target="_blank" rel="noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] px-3">Facebook</a>
               <a href="https://tiktok.com" target="_blank" rel="noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] px-3">TikTok</a>
             </div>
+          </div>
+        </div>
+
+        <div className="mb-6 border-t border-white/10 pt-6">
+          <p className="text-sm tracking-[0.18em] text-[var(--sunset-gold)]">ACADIANA CITIES</p>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/80">
+            {CITIES.map((c) => (
+              <Link key={c.slug} href={`/city/${c.slug}`} className="gf-link">
+                {c.name}
+              </Link>
+            ))}
           </div>
         </div>
 

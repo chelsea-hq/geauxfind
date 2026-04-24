@@ -10,6 +10,9 @@ import { FilterBar } from "@/components/FilterBar";
 import { Pagination } from "@/components/Pagination";
 import { events, places, recipes } from "@/data/mock-data";
 import { CategoryType } from "@/types";
+import FreshnessBadge from "@/components/FreshnessBadge";
+import { FaqSection } from "@/components/FaqSection";
+import { CATEGORY_INTROS } from "@/lib/category-intros";
 
 const PAGE_SIZE = 24;
 
@@ -72,8 +75,14 @@ export function CategoryPage({ type, title }: { type: CategoryType; title: strin
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-balance font-serif text-4xl text-[var(--cajun-red)]">{title}</h1>
-      <p className="mt-2 text-sm text-[var(--warm-gray)]">Showing {activeList.length ? start + 1 : 0}-{Math.min(start + PAGE_SIZE, activeList.length)} of {activeList.length} {type}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-balance font-serif text-4xl text-[var(--cajun-red)]">{title} in Acadiana</h1>
+        {type === "events" ? <FreshnessBadge file="events.json" label="Refreshed" /> : null}
+      </div>
+      {CATEGORY_INTROS[type]?.intro ? (
+        <p className="mt-3 max-w-3xl text-[var(--cast-iron)]/90">{CATEGORY_INTROS[type].intro}</p>
+      ) : null}
+      <p className="mt-3 text-sm text-[var(--warm-gray)]">Showing {activeList.length ? start + 1 : 0}-{Math.min(start + PAGE_SIZE, activeList.length)} of {activeList.length} {type}</p>
       {type === "food" ? (
         <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-[var(--bayou-gold)]/40 bg-[var(--cream-bg)] px-4 py-3">
           <Image src="/mascot/gator-chef.svg" alt="Geaux the chef" width={64} height={64} className="h-14 w-14" />
@@ -116,6 +125,13 @@ export function CategoryPage({ type, title }: { type: CategoryType; title: strin
       </section>
 
       <Pagination page={Math.max(1, page)} pageSize={PAGE_SIZE} total={activeList.length} pathname={pathname} params={new URLSearchParams(params.toString())} />
+
+      {CATEGORY_INTROS[type]?.faq?.length ? (
+        <FaqSection
+          title={`About ${title.toLowerCase()} in Acadiana`}
+          items={CATEGORY_INTROS[type].faq}
+        />
+      ) : null}
     </main>
   );
 }

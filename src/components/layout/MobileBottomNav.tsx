@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { House, Trophy, MessageCircleQuestion, Calendar, UtensilsCrossed } from "lucide-react";
+import { House, Moon, MessageCircleQuestion, Calendar, UtensilsCrossed } from "lucide-react";
 
 const items = [
   { href: "/", icon: House, label: "Home" },
-  { href: "/whos-got-it", icon: Trophy, label: "Got It" },
+  { href: "/tonight", icon: Moon, label: "Tonight" },
   { href: "/plan", icon: Calendar, label: "Plan" },
   { href: "/food", icon: UtensilsCrossed, label: "Food" },
-  { href: "/ask", icon: MessageCircleQuestion, label: "Ask" }
+  { href: "/ask", icon: MessageCircleQuestion, label: "Ask" },
 ];
 
 export function MobileBottomNav() {

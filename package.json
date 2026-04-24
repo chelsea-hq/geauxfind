@@ -28,9 +28,13 @@
     "scrape:food-signals": "node scripts/scrape-food-signals.mjs",
     "scrape:instagram-feasibility": "node scripts/scrape-instagram-feasibility.mjs",
     "scrape:facebook-events-graph": "node scripts/scrape-facebook-events-public.mjs",
-    "merge:sources": "node scripts/merge-sources.mjs"
+    "scrape:crawfish-prices": "node scripts/scrape-crawfish-prices.mjs",
+    "stamp:updated": "node scripts/stamp-last-updated.mjs",
+    "merge:sources": "node scripts/merge-sources.mjs",
+    "refresh:free": "npm run scrape:whats-new && npm run scrape:events && npm run scrape:crawfish-prices && npm run stamp:updated"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.100.0",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

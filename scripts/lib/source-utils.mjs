@@ -26,6 +26,75 @@ export function slugify(v = "") {
     .slice(0, 96);
 }
 
+const NAV_KILLWORDS = [
+  "skip navigation",
+  "skip to",
+  "read more",
+  "view all",
+  "view more",
+  "see all",
+  "load more",
+  "main menu",
+  "submenu",
+  "subscribe",
+  "sign up",
+  "sign in",
+  "log in",
+  "login",
+  "my account",
+  "newsletter",
+  "previous",
+  "next page",
+  "next »",
+  "« previous",
+  "back to top",
+  "back to events",
+  "filter",
+  "category",
+  "share",
+  "facebook",
+  "instagram",
+  "twitter",
+  "youtube",
+  "menu",
+  "search",
+];
+
+const EVENTY_WORDS = /\b(festival|concert|show|night|market|parade|boucherie|crawfish boil|zydeco|party|block party|mardi gras|king cake|fest|boil|crawfish cook|gumbo cook)\b/i;
+
+/**
+ * Returns true if the anchor (url + visible text) looks like an actual event link,
+ * not a nav chrome / skip-link / menu link / category index.
+ */
+export function isLikelyEventLink(url, text) {
+  if (!url || !text) return false;
+  const t = text.trim();
+  if (t.length < 6 || t.length > 160) return false;
+  const lowerText = t.toLowerCase();
+  for (const kill of NAV_KILLWORDS) {
+    if (lowerText === kill || lowerText.startsWith(kill)) return false;
+  }
+  // Must have letters
+  if (!/[a-z]/i.test(t)) return false;
+  // URL must not be a bare category index
+  try {
+    const u = new URL(url);
+    const path = u.pathname.replace(/\/+$/, "");
+    const segments = path.split("/").filter(Boolean);
+    if (segments.length === 0) return false;
+    // One-segment pages like /events, /calendar, /things-to-do are indexes, not events
+    if (segments.length === 1 && /^(events?|calendar|things-to-do|festivals?)$/i.test(segments[0])) return false;
+    // Bail on known chrome paths
+    if (/^(tag|category|author|wp-content|wp-json|feed|search|login|subscribe)$/i.test(segments[0])) return false;
+    // Must either have an event-like word in the URL tail OR in the text
+    const tail = segments.slice(-2).join("/");
+    if (!EVENTY_WORDS.test(tail) && !EVENTY_WORDS.test(t) && !/\d{4}/.test(tail)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function normalizeUrl(raw, base = "") {
   if (!raw) return "";
   try {

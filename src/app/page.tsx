@@ -11,6 +11,8 @@ import { NewsletterSignup } from "@/components/sections/NewsletterSignup";
 import { events, places, recipes } from "@/data/mock-data";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqSection } from "@/components/FaqSection";
+import { SeasonalHero } from "@/components/SeasonalHero";
+import FreshnessBadge from "@/components/FreshnessBadge";
 import type { WhatsNewItem } from "@/types";
 
 export default function Home() {
@@ -147,14 +149,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-10 max-w-6xl px-4 reveal">
-        <Link href="/crawfish" className="block rounded-[12px] bg-[linear-gradient(120deg,#bf1f34,#d46a2a,#e59d39)] p-6 text-white shadow-lg card-lift">
-          <p className="text-xs tracking-[0.18em] text-white/80">SEASONAL SPOTLIGHT</p>
-          <h2 className="mt-2 text-3xl md:text-4xl">It&apos;s Crawfish Season! 🦞</h2>
-          <p className="mt-2 max-w-2xl text-white/90">Live prices, where to boil, and this week&apos;s can&apos;t-miss mudbug events across Acadiana.</p>
-          <p className="crawfish-shimmer mt-4 text-lg font-semibold">Geaux grab your sack and follow the spice trail…</p>
-        </Link>
-      </section>
+      <SeasonalHero />
 
       <section className="mx-auto mt-8 max-w-6xl px-4 reveal">
         <div className="grid gap-4 md:grid-cols-2">
@@ -218,12 +213,34 @@ export default function Home() {
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4 reveal">
-        <div className="mb-4 flex items-center justify-between"><h2 className="text-3xl text-[var(--cajun-red)]">This Weekend</h2><Link href="/this-weekend" className="gf-link text-sm">See full roundup</Link></div>
-        <div className="grid gap-6 md:grid-cols-3">{weekendEvents.map((e) => <EventCard key={e.slug} event={e} />)}</div>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-3xl text-[var(--cajun-red)]">This Weekend</h2>
+            <FreshnessBadge file="events.json" label="Events" />
+          </div>
+          <div className="flex gap-3 text-sm">
+            <Link href="/tonight" className="gf-link">Tonight</Link>
+            <Link href="/this-weekend" className="gf-link">Full roundup</Link>
+          </div>
+        </div>
+        {weekendEvents.length === 0 ? (
+          <p className="rounded-[12px] border border-dashed border-[var(--warm-gray)]/30 bg-white/60 p-4 text-sm text-[var(--warm-gray)]">
+            No confirmed weekend events in our feed right now — scrapers refresh every 6 hours, or browse{" "}
+            <Link href="/events" className="underline">the full calendar</Link>.
+          </p>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-3">{weekendEvents.map((e) => <EventCard key={e.slug} event={e} />)}</div>
+        )}
       </section>
 
       <section className="mx-auto mt-16 max-w-6xl px-4 reveal">
-        <div className="mb-4 flex items-center justify-between"><h2 className="text-3xl text-[var(--cajun-red)]">What&apos;s New</h2><Link href="/whats-new" className="gf-link text-sm">See full feed</Link></div>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-3xl text-[var(--cajun-red)]">What&apos;s New</h2>
+            <FreshnessBadge file="whats-new.json" label="Feed" />
+          </div>
+          <Link href="/whats-new" className="gf-link text-sm">See full feed</Link>
+        </div>
         <div className="space-y-4 rounded-[12px] border border-[var(--spanish-moss)]/30 bg-white p-4 md:p-6">
           {whatsNewItems.length === 0 ? Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-20 rounded-[10px] bg-[var(--spanish-moss)]/20 shimmer" />) : whatsNewItems.slice(0, 4).map((item) => (
             <a key={`${item.source}-${item.id}`} href={item.url} target="_blank" rel="noopener noreferrer" className="group grid gap-4 rounded-[10px] border border-transparent p-2 transition-colors hover:border-[var(--sunset-gold)]/35 hover:bg-[var(--cream)] md:grid-cols-[140px_1fr_auto]">

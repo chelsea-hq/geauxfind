@@ -1,0 +1,75 @@
+name: Refresh data
+
+on:
+  schedule:
+    # every 6 hours: 00:12, 06:12, 12:12, 18:12 UTC
+    - cron: "12 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Which scrapers to run"
+        required: false
+        default: "free"
+        type: choice
+        options:
+          - free
+          - events-only
+          - whats-new-only
+          - crawfish-only
+          - all
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+
+      - name: Run scrapers (events)
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.scope == 'free' || github.event.inputs.scope == 'events-only' || github.event.inputs.scope == 'all' }}
+        run: npm run scrape:events
+        continue-on-error: true
+
+      - name: Run scrapers (what's new)
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.scope == 'free' || github.event.inputs.scope == 'whats-new-only' || github.event.inputs.scope == 'all' }}
+        run: npm run scrape:whats-new
+        continue-on-error: true
+
+      - name: Run scrapers (crawfish prices)
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.scope == 'free' || github.event.inputs.scope == 'crawfish-only' || github.event.inputs.scope == 'all' }}
+        run: npm run scrape:crawfish-prices
+        continue-on-error: true
+
+      - name: Stamp lastUpdated marker
+        run: node scripts/stamp-last-updated.mjs
+
+      - name: Commit changes
+        run: |
+          git config user.name "geauxfind-bot"
+          git config user.email "bot@geauxfind.com"
+          git add data/events.json data/whats-new.json data/crawfish-prices.json data/crawfish-season.json data/last-updated.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No data changes to commit"
+          else
+            STAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+            git commit -m "chore(data): scheduled refresh ${STAMP} [skip ci]"
+            git push
+          fi

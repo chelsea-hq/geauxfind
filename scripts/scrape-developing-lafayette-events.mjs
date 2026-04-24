@@ -42,7 +42,19 @@ function mapPost(p) {
 }
 
 async function main() {
-  const cats = await categoryMap();
+  let cats;
+  try {
+    cats = await categoryMap();
+  } catch (e) {
+    await writeJson("data/developing-lafayette-events.json", {
+      generatedAt: new Date().toISOString(),
+      count: 0,
+      records: [],
+      error: `Unable to fetch categories: ${e.message}`,
+    });
+    console.log("DevelopingLafayette: unreachable; wrote empty result");
+    return;
+  }
   const ids = CATEGORY_SLUGS.map((s) => cats.get(s)).filter(Boolean);
 
   const all = [];
@@ -55,12 +67,35 @@ async function main() {
     }
   }
 
+  // Keep only posts from the last 120 days — older posts are stale retrospectives,
+  // not active event signals.
+  const cutoff = Date.now() - 120 * 24 * 60 * 60 * 1000;
+  const fresh = all.filter((p) => {
+    if (!p.date) return false;
+    const t = Date.parse(p.date);
+    return Number.isFinite(t) && t >= cutoff;
+  });
+
   const dedup = new Map();
-  for (const x of all) if (!dedup.has(x.source_id)) dedup.set(x.source_id, x);
+  for (const x of fresh) if (!dedup.has(x.source_id)) dedup.set(x.source_id, x);
   const records = Array.from(dedup.values()).sort((a, b) => b.date.localeCompare(a.date));
 
-  await writeJson("data/developing-lafayette-events.json", { generatedAt: new Date().toISOString(), count: records.length, records });
-  console.log(`Wrote ${records.length} DevelopingLafayette event records`);
+  await writeJson("data/developing-lafayette-events.json", {
+    generatedAt: new Date().toISOString(),
+    count: records.length,
+    records,
+    filter: "posts from last 120 days in events categories",
+  });
+  console.log(`Wrote ${records.length} DevelopingLafayette event records (last 120d)`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch(async (e) => {
+  console.error(e);
+  await writeJson("data/developing-lafayette-events.json", {
+    generatedAt: new Date().toISOString(),
+    count: 0,
+    records: [],
+    error: String(e?.message || e),
+  });
+  process.exit(0);
+});

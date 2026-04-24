@@ -1,6 +1,7 @@
 import { events, weekendHighlights } from "@/data/mock-data";
 import { EventCard } from "@/components/cards/EventCard";
 import { buildMetadata } from "@/lib/seo";
+import FreshnessBadge from "@/components/FreshnessBadge";
 
 export const metadata = buildMetadata({
   title: "This Weekend in Acadiana — Events, Eats & Plans | GeauxFind",
@@ -39,8 +40,17 @@ export default function ThisWeekend() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-serif text-4xl text-[var(--cajun-red)]">This Weekend in Acadiana</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="font-serif text-4xl text-[var(--cajun-red)] text-pretty">This Weekend in Acadiana</h1>
+        <FreshnessBadge file="events.json" label="Events updated" />
+      </div>
       <p className="mt-3 max-w-3xl text-[var(--warm-gray)]">{weekendHighlights.intro}</p>
+      {weekendEvents.length === 0 ? (
+        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <strong>No events yet for this weekend.</strong> Our scrapers refresh every 6 hours — check back soon, or explore the{" "}
+          <a className="underline" href="/events">full events calendar</a>.
+        </div>
+      ) : null}
 
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl border border-[var(--warm-gray)]/20 bg-white p-4">

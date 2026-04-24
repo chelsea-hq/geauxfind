@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { fetchHtml, extractJsonLdEvents, writeJson, cleanText, normalizeUrl } from "./lib/source-utils.mjs";
+import { fetchHtml, extractJsonLdEvents, writeJson, cleanText, normalizeUrl, isLikelyEventLink } from "./lib/source-utils.mjs";
 
 /**
  * DO337 events scrape
@@ -9,22 +9,29 @@ import { fetchHtml, extractJsonLdEvents, writeJson, cleanText, normalizeUrl } fr
 
 function extractAnchorEvents(html, base) {
   const out = [];
+  const seen = new Set();
   const re = /<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let m;
   while ((m = re.exec(html))) {
     const url = normalizeUrl(m[1], base);
     const text = cleanText(m[2]);
-    if (!url || !text || text.length < 10) continue;
-    if (!/do337\.com\//.test(url)) continue;
-    if (!/event|festival|concert|show|party|market|night/i.test(`${url} ${text}`)) continue;
+    if (!isLikelyEventLink(url, text)) continue;
+    // Only keep links on do337's own event detail paths
+    if (!/do337\.com\/events\/[^/?#]+/i.test(url)) continue;
+    if (seen.has(url)) continue;
+    seen.add(url);
     out.push({ title: text, link: url, source: "do337" });
-    if (out.length >= 300) break;
+    if (out.length >= 250) break;
   }
   return out;
 }
 
 async function main() {
-  const candidates = ["https://do337.com/events", "https://www.do337.com/events", "https://www.downtownlafayette.org/events"];
+  const candidates = [
+    "https://do337.com/events",
+    "https://www.do337.com/events",
+    "https://do337.com/calendar",
+  ];
   let html = "";
   let base = "";
   for (const url of candidates) {
@@ -34,7 +41,17 @@ async function main() {
       break;
     } catch {}
   }
-  if (!html) throw new Error("Unable to fetch do337 or fallback event source");
+  if (!html) {
+    await writeJson("data/do337-events.json", {
+      generatedAt: new Date().toISOString(),
+      sourceUsed: null,
+      count: 0,
+      records: [],
+      error: "Unable to fetch do337 or fallback source",
+    });
+    console.log("DO337: no source reachable; wrote empty result");
+    return;
+  }
 
   const ld = extractJsonLdEvents(html, base).map((e) => ({ ...e, source: "do337" }));
   const anchors = extractAnchorEvents(html, base);
@@ -46,8 +63,23 @@ async function main() {
   }
 
   const records = Array.from(byUrl.values());
-  await writeJson("data/do337-events.json", { generatedAt: new Date().toISOString(), sourceUsed: base, count: records.length, records });
-  console.log(`Wrote ${records.length} DO337/fallback records`);
+  await writeJson("data/do337-events.json", {
+    generatedAt: new Date().toISOString(),
+    sourceUsed: base,
+    count: records.length,
+    records,
+  });
+  console.log(`Wrote ${records.length} DO337 records`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().catch(async (e) => {
+  console.error(e);
+  await writeJson("data/do337-events.json", {
+    generatedAt: new Date().toISOString(),
+    sourceUsed: null,
+    count: 0,
+    records: [],
+    error: String(e?.message || e),
+  });
+  process.exit(0);
+});

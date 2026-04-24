@@ -10,11 +10,11 @@ import { ReviewSummaryCard } from "@/components/ReviewSummaryCard";
 import { readJsonFile } from "@/lib/community-data";
 import type { BusinessClaim } from "@/types";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return places.map((p) => ({ slug: p.slug }));
@@ -49,14 +49,17 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
   const mainImage = submittedPhotos[0]?.url || place.image;
   const gallery = [...submittedPhotos.map((p) => p.url), ...place.gallery];
   const schemaType = place.category === "food" ? "Restaurant" : "LocalBusiness";
+  const sameAs = [place.google_maps_url, place.website].filter(Boolean) as string[];
+  const hasReviews = place.reviews.length > 0;
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": schemaType,
+    "@id": `${SITE_URL}/place/${place.slug}#business`,
     name: place.name,
     description: place.description,
-    image: mainImage,
+    image: [mainImage, ...place.gallery.slice(0, 4)].filter(Boolean),
     telephone: place.phone,
-    url: place.website || `https://geauxfind.vercel.app/place/${place.slug}`,
+    url: `${SITE_URL}/place/${place.slug}`,
     servesCuisine: place.cuisine,
     priceRange: place.price,
     address: {
@@ -64,12 +67,29 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
       streetAddress: place.address,
       addressLocality: place.city,
       addressRegion: "LA",
+      postalCode: place.postalCode,
+      addressCountry: "US",
     },
-    aggregateRating: {
+    geo: place.lat && place.lng ? {
+      "@type": "GeoCoordinates",
+      latitude: place.lat,
+      longitude: place.lng,
+    } : undefined,
+    sameAs: sameAs.length ? sameAs : undefined,
+    aggregateRating: hasReviews ? {
       "@type": "AggregateRating",
       ratingValue: String(place.rating),
       reviewCount: String(place.reviews.length),
-    },
+      bestRating: "5",
+      worstRating: "1",
+    } : undefined,
+    review: place.reviews.slice(0, 5).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.author },
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+      datePublished: r.date,
+      reviewBody: r.comment,
+    })),
   };
 
   return (
@@ -102,7 +122,16 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
           <h2 className="mb-3 mt-8 font-serif text-2xl">Photo Gallery</h2>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {gallery.length > 0 ? gallery.map((src, idx) => (
-              <div key={`${src}-${idx}`} className="h-32 overflow-hidden rounded-xl"><img src={src} alt={`${place.name} gallery ${idx + 1}`} className="h-full w-full object-cover" loading="lazy" /></div>
+              <div key={`${src}-${idx}`} className="h-32 overflow-hidden rounded-xl">
+                <img
+                  src={src}
+                  alt={`${place.name} in ${place.city} — photo ${idx + 1} of ${gallery.length}`}
+                  width={240}
+                  height={128}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
             )) : <p className="col-span-full text-sm text-[var(--warm-gray)]">No gallery photos yet — be the first to share one.</p>}
           </div>
 

@@ -32,6 +32,9 @@ export interface Place {
   smartTags?: string[];
   featured?: boolean;
   featuredReason?: string;
+  lat?: number;
+  lng?: number;
+  postalCode?: string;
 }
 
 export interface Event {

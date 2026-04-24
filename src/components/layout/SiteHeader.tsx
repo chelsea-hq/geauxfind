@@ -14,16 +14,21 @@ const coreLinks = [
 ] as const;
 
 const exploreLinks = [
+  ["/tonight", "Tonight"],
+  ["/this-weekend", "This Weekend"],
   ["/explore", "Explore"],
   ["/whos-got-it", "Who's Got It"],
   ["/kids-eat-free", "Kids Eat Free"],
   ["/live-music", "Live Music"],
   ["/weekend-brunch", "Brunch"],
   ["/crawfish", "Crawfish"],
+  ["/whats-new", "What's New"],
 ] as const;
 
 const mobileLinks = [
   ["/", "Home"],
+  ["/tonight", "Tonight"],
+  ["/this-weekend", "This Weekend"],
   ["/explore", "Explore"],
   ["/plan", "Plan"],
   ["/whos-got-it", "Who's Got It"],
@@ -33,6 +38,7 @@ const mobileLinks = [
   ["/live-music", "Live Music"],
   ["/weekend-brunch", "Brunch"],
   ["/crawfish", "Crawfish"],
+  ["/whats-new", "What's New"],
 ] as const;
 
 export function SiteHeader() {

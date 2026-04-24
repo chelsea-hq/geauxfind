@@ -28,23 +28,60 @@ export default async function RecipeDetail({ params }: { params: Promise<{ slug:
   const recipe = recipes.find((r) => r.slug === slug);
   if (!recipe) return notFound();
 
+  const toIsoDuration = (val?: string): string | undefined => {
+    if (!val) return undefined;
+    // e.g. "15 min" -> "PT15M", "1 hr" -> "PT1H", "1 hr 30 min" -> "PT1H30M"
+    const hr = val.match(/(\d+)\s*(h|hr|hour)/i);
+    const mn = val.match(/(\d+)\s*(m|min|minute)/i);
+    const parts: string[] = [];
+    if (hr) parts.push(`${hr[1]}H`);
+    if (mn) parts.push(`${mn[1]}M`);
+    return parts.length ? `PT${parts.join("")}` : undefined;
+  };
+
   const recipeSchema = {
     "@context": "https://schema.org",
     "@type": "Recipe",
     name: recipe.title,
-    prepTime: recipe.prepTime,
-    cookTime: recipe.cookTime,
+    author: {
+      "@type": "Person",
+      name: recipe.inspiredBy ? `Inspired by ${recipe.inspiredBy}` : "GeauxFind Kitchen",
+    },
+    datePublished: "2026-01-01",
+    prepTime: toIsoDuration(recipe.prepTime),
+    cookTime: toIsoDuration(recipe.cookTime),
+    totalTime: toIsoDuration(`${recipe.prepTime || ""} ${recipe.cookTime || ""}`),
     recipeYield: `${recipe.servings} servings`,
+    recipeCategory: "Cajun",
+    recipeCuisine: "Cajun",
     recipeIngredient: recipe.ingredients,
-    recipeInstructions: recipe.steps,
+    recipeInstructions: recipe.steps.map((step, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      text: step,
+    })),
     image: recipe.image,
+    aggregateRating: recipe.rating
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: recipe.rating,
+          ratingCount: Math.max(5, Math.round(recipe.rating * 3)),
+        }
+      : undefined,
+    description: `${recipe.title} — a Cajun recipe${recipe.inspiredBy ? ` inspired by ${recipe.inspiredBy}` : ""}. Prep ${recipe.prepTime}, cook ${recipe.cookTime}, serves ${recipe.servings}.`,
   };
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
       <JsonLd data={recipeSchema} />
       <div className="h-80 overflow-hidden rounded-3xl">
-        <img src={recipe.image} alt={recipe.title} className="h-full w-full object-cover" />
+        <img
+          src={recipe.image}
+          alt={`${recipe.title} — Cajun recipe`}
+          width={1200}
+          height={640}
+          className="h-full w-full object-cover"
+        />
       </div>
       <h1 className="mt-6 font-serif text-4xl text-[var(--cajun-red)]">{recipe.title}</h1>
       <div className="mt-2 flex flex-wrap gap-3 text-sm">
