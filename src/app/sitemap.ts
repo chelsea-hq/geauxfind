@@ -66,6 +66,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/claim`, lastModified: generated, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/alerts`, lastModified: generated, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/coming-soon`, lastModified: generated, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${base}/city`, lastModified: generated, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/best`, lastModified: generated, changeFrequency: "weekly", priority: 0.7 },
   ];
 
   const dayOfWeekRoutes: MetadataRoute.Sitemap = [
