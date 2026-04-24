@@ -4,7 +4,10 @@ import { buildMetadata } from "@/lib/seo";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { filterOperational } from "@/lib/place-status";
 import Link from "next/link";
+
+const operationalSpots = filterOperational(data.spots);
 
 export const metadata = buildMetadata({
   title: "Weekend Brunch in Lafayette & Acadiana — Saturday & Sunday | GeauxFind",
@@ -18,7 +21,7 @@ export default function WeekendBrunchPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Weekend Brunch Spots in Acadiana",
-    itemListElement: data.spots.slice(0, 30).map((spot, i) => ({
+    itemListElement: operationalSpots.slice(0, 30).map((spot, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: spot.name,
@@ -61,7 +64,7 @@ export default function WeekendBrunchPage() {
         </p>
       </div>
 
-      <WeekendBrunchDirectory spots={data.spots} lastUpdated={data.lastUpdated} />
+      <WeekendBrunchDirectory spots={operationalSpots} lastUpdated={data.lastUpdated} />
 
       <RelatedLinks
         title="More Acadiana weekend plans"

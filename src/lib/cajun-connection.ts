@@ -1,4 +1,5 @@
 import data from "../../data/cajun-connection.json";
+import { filterOperational } from "@/lib/place-status";
 
 export const cajunCategories = [
   "Seasonings & Spices",
@@ -60,7 +61,7 @@ export type CajunFluencer = {
 
 const raw = data as { businesses: CajunBusiness[]; fluencers: CajunFluencer[] };
 export const cajunConnectionData = {
-  businesses: raw.businesses,
+  businesses: filterOperational(raw.businesses),
   influencers: raw.fluencers,
 };
 

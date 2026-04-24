@@ -5,6 +5,9 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import data from "../../../../data/kids-eat-free.json";
+import { filterOperational } from "@/lib/place-status";
+
+const operationalDeals = filterOperational(data.deals);
 
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
 type Day = (typeof DAYS)[number];
@@ -45,7 +48,7 @@ export default async function KidsDayPage({ params }: { params: Promise<{ day: s
   if (!DAYS.includes(day as Day)) return notFound();
   const idx = DAY_INDEX[day as Day];
   const pretty = day.charAt(0).toUpperCase() + day.slice(1);
-  const deals = data.deals.filter((d) => d.dayIndex === idx);
+  const deals = operationalDeals.filter((d) => d.dayIndex === idx);
 
   const itemList = {
     "@context": "https://schema.org",

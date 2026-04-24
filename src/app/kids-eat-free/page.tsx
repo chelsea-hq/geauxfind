@@ -4,7 +4,10 @@ import { buildMetadata } from "@/lib/seo";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { filterOperational } from "@/lib/place-status";
 import Link from "next/link";
+
+const operationalDeals = filterOperational(data.deals);
 
 export const metadata = buildMetadata({
   title: "Kids Eat Free in Lafayette & Acadiana — Daily Deals | GeauxFind",
@@ -20,7 +23,7 @@ export default function KidsEatFreePage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Kids Eat Free in Acadiana",
-    itemListElement: data.deals.slice(0, 40).map((d, i) => ({
+    itemListElement: operationalDeals.slice(0, 40).map((d, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: d.name,
@@ -60,7 +63,7 @@ export default function KidsEatFreePage() {
         </p>
       </div>
 
-      <KidsEatFreeDirectory deals={data.deals} lastUpdated={data.lastUpdated} />
+      <KidsEatFreeDirectory deals={operationalDeals} lastUpdated={data.lastUpdated} />
 
       <RelatedLinks
         title="More family-friendly Acadiana guides"

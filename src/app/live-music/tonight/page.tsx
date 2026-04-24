@@ -3,6 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import data from "../../../../data/live-music.json";
+import { filterOperational } from "@/lib/place-status";
+
+const operationalVenues = filterOperational(data.venues);
 
 export const metadata = buildMetadata({
   title: "Live Music in Lafayette Tonight — Cajun, Zydeco & Blues | GeauxFind",
@@ -19,7 +22,7 @@ export default function LiveMusicTonightPage() {
   const now = new Date();
   const idx = now.getDay();
   const dayName = DAY_NAMES[idx];
-  const venues = data.venues
+  const venues = operationalVenues
     .map((v) => ({ ...v, tonight: v.musicNights.find((n) => n.dayIndex === idx) }))
     .filter((v) => v.tonight);
 

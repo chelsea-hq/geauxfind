@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { getFileUpdatedAt, formatAbsolute } from "@/lib/freshness";
+import { filterOperational } from "@/lib/place-status";
 import pricesData from "../../../../data/crawfish-prices.json";
 
 type Vendor = {
@@ -58,7 +59,7 @@ function fmt(n: number | null): string {
 }
 
 export default function CrawfishPricesPage() {
-  const vendors: Vendor[] = (pricesData.vendors || []) as Vendor[];
+  const vendors: Vendor[] = filterOperational((pricesData.vendors || []) as Vendor[]);
   const s = stats(vendors);
   const updated = getFileUpdatedAt("crawfish-prices.json") ?? new Date();
   const updatedIso = updated.toISOString();

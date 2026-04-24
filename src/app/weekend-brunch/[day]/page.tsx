@@ -5,6 +5,9 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import data from "../../../../data/weekend-brunch.json";
+import { filterOperational } from "@/lib/place-status";
+
+const operationalSpots = filterOperational(data.spots);
 
 const DAYS = ["saturday", "sunday"] as const;
 type Day = (typeof DAYS)[number];
@@ -34,7 +37,7 @@ export default async function BrunchDayPage({ params }: { params: Promise<{ day:
   const { day } = await params;
   if (!DAYS.includes(day as Day)) return notFound();
   const pretty = day.charAt(0).toUpperCase() + day.slice(1);
-  const spots = data.spots.filter((s) => s.brunchDays.some((d) => d.toLowerCase() === day));
+  const spots = operationalSpots.filter((s) => s.brunchDays.some((d) => d.toLowerCase() === day));
 
   const itemList = {
     "@context": "https://schema.org",

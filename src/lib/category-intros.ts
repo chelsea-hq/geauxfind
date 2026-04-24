@@ -29,7 +29,7 @@ export const CATEGORY_INTROS: Record<CategoryType, CategoryIntro> = {
   },
   music: {
     intro:
-      "Live music runs in Acadiana's bloodstream — Cajun fiddle at Randol's, zydeco Saturday mornings at the Zydeco Breakfast, songwriter nights at the Blue Moon Saloon, and everything in between. These venues keep the culture alive seven nights a week.",
+      "Live music runs in Acadiana's bloodstream — Cajun jams on downtown stages, zydeco Saturday mornings at the legendary Zydeco Breakfast, songwriter nights at the Blue Moon Saloon, and everything in between. These venues keep the culture alive seven nights a week.",
     faq: [
       {
         question: "Where can I see live Cajun music in Lafayette tonight?",

@@ -19,6 +19,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${event.title} — ${event.date} at ${event.venue} | GeauxFind`,
     description: event.description,
     path: `/event/${event.slug}`,
+    // If the event has a scraped image, use it directly (keeps Eventbrite
+    // artwork). Otherwise generate a dynamic card with the event title.
+    ...(event.image
+      ? { ogImage: event.image }
+      : {
+          ogTitle: event.title,
+          ogSubtitle: `${event.date}${event.venue ? ` · ${event.venue}` : ""}${event.city ? ` · ${event.city}, LA` : ""}`,
+          ogKicker: "GEAUXFIND · EVENT",
+        }),
   });
 }
 

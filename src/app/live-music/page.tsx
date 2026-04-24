@@ -5,6 +5,9 @@ import { buildMetadata, SITE_URL } from "@/lib/seo";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { filterOperational } from "@/lib/place-status";
+
+const operationalVenues = filterOperational(data.venues);
 
 export const metadata = buildMetadata({
   title: "Live Music in Lafayette & Acadiana — Cajun, Zydeco & Blues | GeauxFind",
@@ -18,7 +21,7 @@ export default function LiveMusicPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Live Music Venues in Acadiana",
-    itemListElement: data.venues.slice(0, 30).map((v, i) => ({
+    itemListElement: operationalVenues.slice(0, 30).map((v, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: v.name,
@@ -49,7 +52,7 @@ export default function LiveMusicPage() {
 
       <CulturalTraditionsCallout />
 
-      <LiveMusicDirectory venues={data.venues} lastUpdated={data.lastUpdated} />
+      <LiveMusicDirectory venues={operationalVenues} lastUpdated={data.lastUpdated} />
 
       <RelatedLinks
         title="More Acadiana music + nightlife"

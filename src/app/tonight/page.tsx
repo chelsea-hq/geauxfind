@@ -6,12 +6,19 @@ import { JsonLd } from "@/components/JsonLd";
 import { EventCard } from "@/components/cards/EventCard";
 import liveMusic from "../../../data/live-music.json";
 import kidsData from "../../../data/kids-eat-free.json";
+import { filterOperational } from "@/lib/place-status";
+
+const operationalVenues = filterOperational(liveMusic.venues);
+const operationalKidsDeals = filterOperational(kidsData.deals);
 
 export const metadata = buildMetadata({
   title: "Tonight in Lafayette — Live Music, Events & Kids Eat Free | GeauxFind",
   description:
     "What's happening in Lafayette and Acadiana tonight: live music venues, events by the hour, kids-eat-free deals, and crawfish spots. Updated every few hours.",
   path: "/tonight",
+  ogTitle: "Tonight in Lafayette",
+  ogSubtitle: "Live music, events, and kids-eat-free deals — refreshed every few hours.",
+  ogKicker: "GEAUXFIND · TONIGHT",
 });
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -40,14 +47,14 @@ export default function TonightPage() {
     })
     .sort((a, b) => a.time.localeCompare(b.time));
 
-  const tonightVenues = liveMusic.venues
+  const tonightVenues = operationalVenues
     .map((v) => ({
       ...v,
       tonight: v.musicNights.find((n) => n.dayIndex === dayIndex),
     }))
     .filter((v) => v.tonight);
 
-  const kidsTonight = kidsData.deals.filter((d) => d.dayIndex === dayIndex);
+  const kidsTonight = operationalKidsDeals.filter((d) => d.dayIndex === dayIndex);
 
   const formattedDate = new Intl.DateTimeFormat("en-US", {
     weekday: "long",

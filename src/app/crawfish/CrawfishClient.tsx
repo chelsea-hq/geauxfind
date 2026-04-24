@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { NewsletterSignup } from "@/components/sections/NewsletterSignup";
 import { FaqSection } from "@/components/FaqSection";
 import crawfishData from "../../../data/crawfish-season.json";
+import { filterOperational } from "@/lib/place-status";
 
 type Spot = (typeof crawfishData.spots)[number];
 type ExtraSpot = Spot & { phone?: string | null };
@@ -54,8 +55,8 @@ export default function CrawfishClient() {
     return crawfishData.events.filter((event) => new Date(`${event.endDate}T23:59:59`) >= now);
   }, []);
 
-  const curatedSpots = crawfishData.spots.slice(0, 18);
-  const extraSpots: ExtraSpot[] = (crawfishData as typeof crawfishData & { extraSpots?: ExtraSpot[] }).extraSpots ?? [];
+  const curatedSpots = filterOperational(crawfishData.spots).slice(0, 18);
+  const extraSpots: ExtraSpot[] = filterOperational((crawfishData as typeof crawfishData & { extraSpots?: ExtraSpot[] }).extraSpots ?? []);
   const lastUpdatedLabel = crawfishData.priceTracker.lastUpdated
     ? new Date(crawfishData.priceTracker.lastUpdated).toLocaleString()
     : null;

@@ -29,6 +29,7 @@
     "scrape:instagram-feasibility": "node scripts/scrape-instagram-feasibility.mjs",
     "scrape:facebook-events-graph": "node scripts/scrape-facebook-events-public.mjs",
     "scrape:crawfish-prices": "node scripts/scrape-crawfish-prices.mjs",
+    "verify:places": "node scripts/verify-places.mjs",
     "stamp:updated": "node scripts/stamp-last-updated.mjs",
     "merge:sources": "node scripts/merge-sources.mjs",
     "refresh:free": "npm run scrape:whats-new && npm run scrape:events && npm run scrape:crawfish-prices && npm run stamp:updated"

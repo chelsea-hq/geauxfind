@@ -3,6 +3,9 @@ import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import data from "../../../../data/live-music.json";
+import { filterOperational } from "@/lib/place-status";
+
+const operationalVenues = filterOperational(data.venues);
 
 export const metadata = buildMetadata({
   title: "Live Music This Weekend in Lafayette — Cajun, Zydeco & Blues | GeauxFind",
@@ -21,7 +24,7 @@ const WEEKEND_DAYS = [
 
 export default function LiveMusicWeekendPage() {
   const byDay = WEEKEND_DAYS.map((d) => {
-    const venues = data.venues
+    const venues = operationalVenues
       .map((v) => ({ ...v, show: v.musicNights.find((n) => n.dayIndex === d.idx) }))
       .filter((v) => v.show);
     return { ...d, venues };

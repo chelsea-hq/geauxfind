@@ -8,11 +8,13 @@ import { places } from "@/data/mock-data";
 import { RatingStars } from "@/components/RatingStars";
 import { ReviewSummaryCard } from "@/components/ReviewSummaryCard";
 import { readJsonFile } from "@/lib/community-data";
+import { isClosed } from "@/lib/place-status";
 import type { BusinessClaim } from "@/types";
 import type { Metadata } from "next";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { ReportClosedButton } from "@/components/ReportClosedButton";
 
 export const revalidate = 3600;
 
@@ -28,6 +30,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${place.name} — ${place.category} in ${place.city} | GeauxFind`,
     description: place.description,
     path: `/place/${place.slug}`,
+    ogTitle: place.name,
+    ogSubtitle: `${place.cuisine ? `${place.cuisine} · ` : ""}${place.city}, Louisiana${place.price ? ` · ${place.price}` : ""}`,
+    ogKicker: `GEAUXFIND · ${place.category.toUpperCase()}`,
   });
 }
 
@@ -37,6 +42,7 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const place = places.find((p) => p.slug === slug);
   if (!place) return notFound();
+  if (isClosed(place)) return notFound();
 
   const similar = places.filter((p) => p.slug !== slug && p.category === place.category).slice(0, 2);
   const claims = await readJsonFile<BusinessClaim[]>("business-claims.json", []);
@@ -138,6 +144,8 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
           <div className="mt-8 rounded-xl border border-dashed border-[var(--spanish-moss)]/40 bg-[var(--cream)] p-4 text-sm">
             Is this your business? <Link href={`/claim?business=${encodeURIComponent(place.name)}`} className="gf-link text-[var(--cajun-red)]">Claim it</Link> and start posting specials.
           </div>
+
+          <ReportClosedButton slug={place.slug} placeName={place.name} />
         </div>
 
         <aside className="rounded-2xl border border-[var(--warm-gray)]/20 bg-white p-5 text-sm">

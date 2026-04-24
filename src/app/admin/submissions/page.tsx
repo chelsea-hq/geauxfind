@@ -81,14 +81,41 @@ export default async function AdminSubmissionsPage({
   const authorized = ok(token ?? null) || ok(headerToken);
   if (!authorized) return <Unauthorized />;
 
-  const [community, recipes, photos, businessClaims, cajun, alerts] = await Promise.all([
+  type ClosedReport = {
+    id: string;
+    slug: string;
+    placeName: string;
+    reason: string;
+    reporterEmail?: string;
+    createdAt: string;
+    status: "pending" | "confirmed" | "dismissed";
+  };
+
+  const [community, recipes, photos, businessClaims, cajun, alerts, closed] = await Promise.all([
     readJsonFile<CommunitySubmission[]>("community-submissions.json", []),
     readJsonFile<RecipeSubmission[]>("recipe-submissions.json", []),
     readJsonFile<PhotoRecord[]>("photo-submissions.json", []),
     readJsonFile<BusinessClaim[]>("business-claims.json", []),
     readJsonFile<CajunSubmission[]>("cajun-connection-submissions.json", []),
     readJsonFile<AlertSubscription[]>("alert-subscriptions.json", []),
+    readJsonFile<ClosedReport[]>("closed-reports.json", []),
   ]);
+
+  // Aggregate closed reports by slug so moderators see counts at a glance
+  const closedAggregated = closed.reduce<Record<string, { slug: string; placeName: string; count: number; lastReportedAt: string }>>((acc, r) => {
+    if (r.status === "dismissed") return acc;
+    const existing = acc[r.slug];
+    if (existing) {
+      existing.count += 1;
+      if (r.createdAt > existing.lastReportedAt) existing.lastReportedAt = r.createdAt;
+    } else {
+      acc[r.slug] = { slug: r.slug, placeName: r.placeName, count: 1, lastReportedAt: r.createdAt };
+    }
+    return acc;
+  }, {});
+  const closedRows = Object.values(closedAggregated)
+    .sort((a, b) => b.count - a.count || b.lastReportedAt.localeCompare(a.lastReportedAt))
+    .slice(0, 50);
 
   return (
     <main className="mx-auto max-w-6xl space-y-10 px-4 pb-16 pt-10">
@@ -98,7 +125,35 @@ export default async function AdminSubmissionsPage({
         <p className="text-sm text-[var(--warm-gray)]">
           All community-submitted content. Approve on disk by editing the matching JSON in <code>data/</code>, or rebuild this into a write flow behind Supabase auth later.
         </p>
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          <a href="/api/og-healthcheck" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[var(--warm-gray)]/30 bg-white px-3 py-1 text-[var(--cast-iron)] hover:border-[var(--cajun-red)]">
+            OG health check →
+          </a>
+          <a href="/api/og?title=Test&subtitle=Preview&v=test" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[var(--warm-gray)]/30 bg-white px-3 py-1 text-[var(--cast-iron)] hover:border-[var(--cajun-red)]">
+            Preview OG card →
+          </a>
+          <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[var(--warm-gray)]/30 bg-white px-3 py-1 text-[var(--cast-iron)] hover:border-[var(--cajun-red)]">
+            FB scraper debug →
+          </a>
+          <a href="https://cards-dev.twitter.com/validator" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[var(--warm-gray)]/30 bg-white px-3 py-1 text-[var(--cast-iron)] hover:border-[var(--cajun-red)]">
+            X/Twitter validator →
+          </a>
+        </div>
       </header>
+
+      <section>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-2xl text-[var(--cajun-red)]">Closed-place reports ({closed.length})</h2>
+          <p className="text-xs text-[var(--warm-gray)]">Aggregated by place, top {closedRows.length}</p>
+        </div>
+        <Table
+          rows={closedRows as unknown as Array<Record<string, unknown>>}
+          columns={["slug", "placeName", "count", "lastReportedAt"]}
+        />
+        <p className="mt-2 text-xs text-[var(--warm-gray)]">
+          To confirm a closure: add the slug to <code>data/closed-businesses.json</code> entries array (with reason + source), commit, and redeploy. It will instantly disappear from every list, map, and sitemap.
+        </p>
+      </section>
 
       <section>
         <h2 className="mb-3 text-2xl text-[var(--cajun-red)]">Community tips ({community.length})</h2>
