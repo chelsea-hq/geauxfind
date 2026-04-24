@@ -6,6 +6,7 @@ import { MapPin } from "lucide-react";
 import { useState } from "react";
 import { Place } from "@/types";
 import { RatingStars } from "@/components/RatingStars";
+import { normalizePlacePhoto } from "@/lib/place-image";
 
 const badgeColor: Record<string, string> = {
   food: "bg-[#fbe8d6] text-[#7d3f1f]",
@@ -35,11 +36,12 @@ function getImageSrc(place: Place) {
 
   // Use first gallery photo (Google Places) when main image is a placeholder
   if (isPlaceholder && place.gallery?.length) {
-    return place.gallery[0];
+    const first = normalizePlacePhoto(place.gallery[0]);
+    if (first) return first;
   }
 
   if (isPlaceholder) return placeholderByCategory[place.category] ?? "/placeholders/default.svg";
-  return image;
+  return normalizePlacePhoto(image) ?? placeholderByCategory[place.category] ?? "/placeholders/default.svg";
 }
 
 export function PlaceCard({ place, featured = false, compact = false }: { place: Place; featured?: boolean; compact?: boolean }) {

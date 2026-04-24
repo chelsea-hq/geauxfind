@@ -15,6 +15,7 @@ import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { ReportClosedButton } from "@/components/ReportClosedButton";
+import { normalizePlacePhoto } from "@/lib/place-image";
 
 export const revalidate = 3600;
 
@@ -52,8 +53,11 @@ export default async function PlaceDetail({ params }: { params: Promise<{ slug: 
     .filter((p) => p.slug === slug)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
-  const mainImage = submittedPhotos[0]?.url || place.image;
-  const gallery = [...submittedPhotos.map((p) => p.url), ...place.gallery];
+  const mainImage = submittedPhotos[0]?.url || normalizePlacePhoto(place.image) || place.image;
+  const gallery = [
+    ...submittedPhotos.map((p) => p.url),
+    ...place.gallery.map((g) => normalizePlacePhoto(g)).filter(Boolean) as string[],
+  ];
   const schemaType = place.category === "food" ? "Restaurant" : "LocalBusiness";
   const sameAs = [place.google_maps_url, place.website].filter(Boolean) as string[];
   const hasReviews = place.reviews.length > 0;
