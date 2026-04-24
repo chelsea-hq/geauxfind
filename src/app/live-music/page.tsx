@@ -4,6 +4,7 @@ import data from "../../../data/live-music.json";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedLinks } from "@/components/RelatedLinks";
 
 export const metadata = buildMetadata({
   title: "Live Music in Lafayette & Acadiana — Cajun, Zydeco & Blues | GeauxFind",
@@ -49,6 +50,18 @@ export default function LiveMusicPage() {
       <CulturalTraditionsCallout />
 
       <LiveMusicDirectory venues={data.venues} lastUpdated={data.lastUpdated} />
+
+      <RelatedLinks
+        title="More Acadiana music + nightlife"
+        links={[
+          { href: "/live-music/tonight", label: "Live Music Tonight", description: "Who's playing today" },
+          { href: "/live-music/this-weekend", label: "Weekend Music Lineup", description: "Fri / Sat / Sun shows" },
+          { href: "/tonight", label: "Tonight in Acadiana", description: "Music + events + deals" },
+          { href: "/this-weekend", label: "This Weekend Roundup", description: "Fri-Sun plan" },
+          { href: "/events", label: "Events & Festivals", description: "Full Acadiana calendar" },
+          { href: "/cajun-connection", label: "Cajun Connection", description: "Louisiana creators + culture" },
+        ]}
+      />
     </main>
   );
 }

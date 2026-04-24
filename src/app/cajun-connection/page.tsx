@@ -6,6 +6,7 @@ import { cajunCategories, cajunConnectionData } from "@/lib/cajun-connection";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import FreshnessBadge from "@/components/FreshnessBadge";
+import { RelatedLinks } from "@/components/RelatedLinks";
 
 export const metadata = buildMetadata({
   title: "Cajun Connection — Louisiana-Made Food, Vendors & Creators | GeauxFind",
@@ -89,6 +90,17 @@ export default function CajunConnectionPage() {
           ))}
         </div>
       </section>
+
+      <RelatedLinks
+        title="More Acadiana culture + commerce"
+        links={[
+          { href: "/best/boudin-lafayette", label: "Best Boudin", description: "The Louisiana sausage trail" },
+          { href: "/best/gumbo-lafayette", label: "Best Gumbo", description: "Cajun vs Creole in Acadiana" },
+          { href: "/live-music", label: "Live Cajun Music", description: "Nightly venues + traditions" },
+          { href: "/recipes", label: "Cajun Recipes", description: "Cook it yourself" },
+          { href: "/whats-new", label: "What's New in Acadiana", description: "Openings + community news" },
+        ]}
+      />
     </main>
   );
 }

@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/plan`, lastModified: generated, changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/ask`, lastModified: generated, changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/crawfish`, lastModified: crawfishUpdated, changeFrequency: "daily", priority: 0.95 },
+    { url: `${base}/crawfish/prices`, lastModified: crawfishUpdated, changeFrequency: "hourly", priority: 0.95 },
     { url: `${base}/community`, lastModified: generated, changeFrequency: "daily", priority: 0.8 },
     { url: `${base}/whos-got-it`, lastModified: generated, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/trending`, lastModified: generated, changeFrequency: "daily", priority: 0.75 },

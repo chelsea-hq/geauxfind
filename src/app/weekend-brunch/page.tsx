@@ -3,6 +3,7 @@ import data from "../../../data/weekend-brunch.json";
 import { buildMetadata } from "@/lib/seo";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
@@ -61,6 +62,18 @@ export default function WeekendBrunchPage() {
       </div>
 
       <WeekendBrunchDirectory spots={data.spots} lastUpdated={data.lastUpdated} />
+
+      <RelatedLinks
+        title="More Acadiana weekend plans"
+        links={[
+          { href: "/this-weekend", label: "This Weekend Roundup", description: "Full Fri-Sun plan" },
+          { href: "/tonight", label: "Tonight in Acadiana", description: "Live music + events today" },
+          { href: "/kids-eat-free", label: "Kids Eat Free", description: "Family deals by day" },
+          { href: "/live-music", label: "Live Music Venues", description: "Brunch with music options" },
+          { href: "/best/beignet-lafayette", label: "Best Beignets", description: "Pillowy Cajun-French doughnuts" },
+          { href: "/food", label: "All Restaurants", description: "Filter by city + vibe" },
+        ]}
+      />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import data from "../../../data/kids-eat-free.json";
 import { buildMetadata } from "@/lib/seo";
 import FreshnessBadge from "@/components/FreshnessBadge";
 import { JsonLd } from "@/components/JsonLd";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
@@ -60,6 +61,17 @@ export default function KidsEatFreePage() {
       </div>
 
       <KidsEatFreeDirectory deals={data.deals} lastUpdated={data.lastUpdated} />
+
+      <RelatedLinks
+        title="More family-friendly Acadiana guides"
+        links={[
+          { href: "/weekend-brunch", label: "Weekend Brunch", description: "Saturday + Sunday family-friendly spots" },
+          { href: "/food", label: "All Restaurants", description: "Filter by city, price, and vibe" },
+          { href: "/tonight", label: "Tonight in Acadiana", description: "Events + kids deals today" },
+          { href: "/live-music", label: "Family-friendly Music", description: "Daytime + early-evening shows" },
+          { href: "/events", label: "Events & Festivals", description: "Free + ticketed family events" },
+        ]}
+      />
     </main>
   );
 }
