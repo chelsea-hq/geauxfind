@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T13:07:36.715Z",
+  "generatedAt": "2026-11-30T13:07:44.684Z",
   "ok": false,
   "reason": "Missing TRIPADVISOR_API_KEY; wrote fallback scraped links",
   "count": 0,
