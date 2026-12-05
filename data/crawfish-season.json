@@ -18,7 +18,7 @@
       "Crawfish Acadiana",
       "Crawfish Time"
     ],
-    "lastUpdated": "2026-12-04T11:05:25.568Z"
+    "lastUpdated": "2026-12-05T11:04:41.064Z"
   },
   "seasonOutlook": [
     "2026 season is \"looking good\" per LSU AgCenter (Todd Fontenot, crawfish extension agent)",
@@ -318,21 +318,6 @@
     }
   ],
   "extraSpots": [
-    {
-      "name": "Young's Sports Grill",
-      "address": "305 E Main Street",
-      "city": "Broussard",
-      "hours": "Call for seasonal hours",
-      "priceSummary": "Boiled $6.99/lb • Boiled size: Medium • Live size: Large • Rating: 5/5",
-      "pricePerLbEstimate": 6.99,
-      "description": "Listed via The Crawfish App.",
-      "tags": [
-        "Price Tracker"
-      ],
-      "website": null,
-      "phone": "337-330-2900",
-      "rating": 5
-    },
     {
       "name": "Boil & Geaux LLC",
       "address": "226 St. Nazaire Rd.",
@@ -1261,6 +1246,21 @@
       ],
       "website": null,
       "phone": "337-981-1114",
+      "rating": 5
+    },
+    {
+      "name": "Young's Sports Grill",
+      "address": "305 E Main Street",
+      "city": "Broussard",
+      "hours": "Call for seasonal hours",
+      "priceSummary": "Boiled size: Medium • Live size: Large • Rating: 5/5",
+      "pricePerLbEstimate": null,
+      "description": "Listed via The Crawfish App.",
+      "tags": [
+        "Price Tracker"
+      ],
+      "website": null,
+      "phone": "337-330-2900",
       "rating": 5
     }
   ]

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-04T11:07:28.082Z",
+  "generatedAt": "2026-12-05T11:06:42.537Z",
   "files": {
-    "events.json": "2026-12-04T11:07:28.041Z",
-    "whats-new.json": "2026-12-04T11:07:24.088Z",
-    "crawfish-prices.json": "2026-12-04T11:05:27.321Z",
-    "crawfish-season.json": "2026-12-04T11:05:27.323Z",
-    "live-music.json": "2026-12-04T11:04:36.356Z",
+    "events.json": "2026-12-05T11:06:42.502Z",
+    "whats-new.json": "2026-12-05T11:06:41.775Z",
+    "crawfish-prices.json": "2026-12-05T11:04:42.927Z",
+    "crawfish-season.json": "2026-12-05T11:04:42.928Z",
+    "live-music.json": "2026-12-05T11:04:03.311Z",
     "kids-eat-free.json": null,
     "weekend-brunch.json": null,
-    "whos-got-it.json": "2026-12-04T11:04:36.387Z",
-    "community-recs.json": "2026-12-04T11:04:36.354Z",
-    "cajun-connection.json": "2026-12-04T11:04:36.354Z"
+    "whos-got-it.json": "2026-12-05T11:04:03.337Z",
+    "community-recs.json": "2026-12-05T11:04:03.310Z",
+    "cajun-connection.json": "2026-12-05T11:04:03.310Z"
   }
 }

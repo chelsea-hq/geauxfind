@@ -1,7 +1,7 @@
 {
   "source": "The Crawfish App",
   "sourceLink": "https://www.thecrawfishapp.com/VendorSearchUi",
-  "lastUpdated": "2026-12-04T11:05:25.568Z",
+  "lastUpdated": "2026-12-05T11:04:41.064Z",
   "cities": [
     {
       "city": "Lafayette",
@@ -318,8 +318,8 @@
       "name": "Young's Sports Grill",
       "address": "305 E Main Street",
       "city": "Broussard",
-      "boiledPricePerLb": 6.99,
-      "boiledPriceText": "$6.99/1LB",
+      "boiledPricePerLb": null,
+      "boiledPriceText": "Unavailable/1LB",
       "livePricePerLb": null,
       "livePriceText": "Unavailable/1LB",
       "boiledSize": "Medium",
@@ -327,7 +327,7 @@
       "rating": 5,
       "phone": "337-330-2900",
       "hours": null,
-      "updatedAt": "06/23/2026 11:59 AM CST"
+      "updatedAt": "12/04/2026 11:41 AM CST"
     },
     {
       "name": "Carencro Seafood Corner",
