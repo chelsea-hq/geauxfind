@@ -1,7 +1,7 @@
 {
   "source": "The Crawfish App",
   "sourceLink": "https://www.thecrawfishapp.com/VendorSearchUi",
-  "lastUpdated": "2026-12-17T11:04:57.767Z",
+  "lastUpdated": "2026-12-18T11:04:55.578Z",
   "cities": [
     {
       "city": "Lafayette",
@@ -138,16 +138,16 @@
       "name": "Richard's Seafood Patio",
       "address": "1516 S Henry St.",
       "city": "Abbeville",
-      "boiledPricePerLb": null,
-      "boiledPriceText": "Out for Season/1LB",
+      "boiledPricePerLb": 13.98,
+      "boiledPriceText": "$13.98/1LB",
       "livePricePerLb": null,
-      "livePriceText": "Out for Season/1LB",
+      "livePriceText": "Unavailable/1LB",
       "boiledSize": "Large",
       "liveSize": null,
       "rating": 5,
       "phone": "337-893-1693",
       "hours": null,
-      "updatedAt": "06/22/2026 11:33 PM CST"
+      "updatedAt": "12/17/2026 05:07 PM CST"
     },
     {
       "name": "Sack Daddy's Crawfish",
@@ -288,16 +288,16 @@
       "name": "L.T.'s Seafood",
       "address": "636 Albertsons Pkwy.",
       "city": "Broussard",
-      "boiledPricePerLb": null,
-      "boiledPriceText": "Out for Season/1LB",
+      "boiledPricePerLb": 13.32,
+      "boiledPriceText": "$13.32/1LB",
       "livePricePerLb": null,
-      "livePriceText": "Out for Season/1LB",
+      "livePriceText": "Unavailable/1LB",
       "boiledSize": "Medium",
       "liveSize": "Medium",
       "rating": 0,
       "phone": "337-837-3268",
       "hours": null,
-      "updatedAt": "06/22/2026 11:19 PM CST"
+      "updatedAt": "12/17/2026 05:12 PM CST"
     },
     {
       "name": "Pogie’s Boil House",
@@ -318,8 +318,8 @@
       "name": "Young's Sports Grill",
       "address": "305 E Main Street",
       "city": "Broussard",
-      "boiledPricePerLb": null,
-      "boiledPriceText": "Unavailable/1LB",
+      "boiledPricePerLb": 14,
+      "boiledPriceText": "$14.00/1LB",
       "livePricePerLb": null,
       "livePriceText": "Unavailable/1LB",
       "boiledSize": "Medium",
@@ -327,7 +327,7 @@
       "rating": 5,
       "phone": "337-330-2900",
       "hours": null,
-      "updatedAt": "12/04/2026 11:41 AM CST"
+      "updatedAt": "12/17/2026 05:21 PM CST"
     },
     {
       "name": "Carencro Seafood Corner",
