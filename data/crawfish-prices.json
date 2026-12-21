@@ -1,127 +1,127 @@
 {
   "source": "The Crawfish App",
   "sourceLink": "https://www.thecrawfishapp.com/VendorSearchUi",
-  "lastUpdated": "2026-12-20T11:04:28.757Z",
+  "lastUpdated": "2026-12-21T11:04:37.975Z",
   "cities": [
     {
       "city": "Lafayette",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Broussard",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Youngsville",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Scott",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Breaux Bridge",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Rayne",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Abbeville",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Crowley",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Church Point",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Opelousas",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Carencro",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Henderson",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "New Iberia",
       "count": 0,
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     }
   ],
   "totalVendors": 0,
   "errors": [
     {
       "city": "Lafayette",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Broussard",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Youngsville",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Scott",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Breaux Bridge",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Rayne",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Abbeville",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Crowley",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Church Point",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Opelousas",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Carencro",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "Henderson",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     },
     {
       "city": "New Iberia",
-      "error": "HTTP 503"
+      "error": "HTTP 404"
     }
   ],
   "vendors": []
